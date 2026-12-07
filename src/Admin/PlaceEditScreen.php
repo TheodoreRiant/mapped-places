@@ -23,6 +23,9 @@ class PlaceEditScreen {
     /** Nombre de lignes du champ description. */
     const DESCRIPTION_ROWS = 4;
 
+    /** Nombre de lignes du champ « Public ». */
+    const AUDIENCE_ROWS = 2;
+
     private static $instance = null;
 
     public static function get_instance() {
@@ -57,6 +60,12 @@ class PlaceEditScreen {
                 'label'  => __('Description', 'mapped-places'),
                 'icon'   => 'text',
                 'render' => array(__CLASS__, 'render_description'),
+            ),
+            array(
+                'id'     => 'audience',
+                'label'  => __('Audience', 'mapped-places'),
+                'icon'   => 'admin-users',
+                'render' => array(__CLASS__, 'render_audience'),
             ),
             array(
                 'id'     => 'contact',
@@ -175,6 +184,40 @@ class PlaceEditScreen {
             . esc_textarea($content)
             . '</textarea>'
             . '<p class="description">' . esc_html__('Plain text. Keep it short: it appears in the map popup and in the list.', 'mapped-places') . '</p>'
+            . '</div>';
+    }
+
+    /**
+     * Champ « Public » : la ligne « Public : » du popup, enregistrée dans
+     * l'extrait du lieu (post_excerpt). L'import la remplit depuis la colonne
+     * audience ; sans ce champ, elle n'était modifiable nulle part une fois le
+     * lieu créé, la meta box « Extrait » étant retirée de l'écran.
+     *
+     * On lit post_excerpt directement, et non get_the_excerpt() : un extrait
+     * vide ne doit pas être pré-rempli par l'extrait généré depuis la
+     * description.
+     *
+     * @param \WP_Post $post
+     */
+    public static function render_audience($post) {
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML construit par audience_field(), qui échappe chaque valeur.
+        echo self::audience_field((string) $post->post_excerpt);
+    }
+
+    /**
+     * HTML du champ « Public ». Le champ s'appelle `excerpt` pour que
+     * WordPress l'enregistre dans post_excerpt (_wp_translate_postdata).
+     *
+     * @param string $excerpt Extrait actuel, non échappé.
+     * @return string
+     */
+    public static function audience_field($excerpt) {
+        return '<div class="mapl-meta-box">'
+            . '<textarea name="excerpt" id="mapped_places_audience" class="widefat" rows="' . (int) self::AUDIENCE_ROWS . '" '
+            . 'placeholder="' . esc_attr__('Who the place is for, e.g. young people aged 12 to 21.', 'mapped-places') . '">'
+            . esc_textarea(self::to_plain_text($excerpt))
+            . '</textarea>'
+            . '<p class="description">' . esc_html__('Shown in the map popup, on the Audience line. Hidden when it repeats the description.', 'mapped-places') . '</p>'
             . '</div>';
     }
 

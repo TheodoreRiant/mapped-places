@@ -4,6 +4,11 @@ Notable changes to Mapped Places. Format based on [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+## [2.3.0] — 2026-12-07
+
+### Added
+- Place edit screen, new "Audience" section (French: « Public »), right after the description: the text shown on the popup's "Audience:" line, saved in the place excerpt (`post_excerpt`, field named `excerpt`). Until now this text could only come from an import (`audience` column): the "Excerpt" meta box is removed from the screen, so it could not be edited once the place existed. The field shows the stored excerpt as is, never an excerpt generated from the description.
+
 ## [2.2.0] — 2026-10-02
 
 ### Added

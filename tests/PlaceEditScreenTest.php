@@ -20,7 +20,7 @@ class PlaceEditScreenTest extends TestCase {
 
     public function test_les_sections_suivent_l_ordre_de_saisie_d_un_lieu(): void {
         $ids = array_column(PlaceEditScreen::sections(), 'id');
-        $this->assertSame(array('location', 'description', 'contact', 'management', 'gallery', 'share'), $ids);
+        $this->assertSame(array('location', 'description', 'audience', 'contact', 'management', 'gallery', 'share'), $ids);
         foreach (PlaceEditScreen::sections() as $section) {
             $this->assertTrue(is_callable($section['render']), 'Section sans rendu : ' . $section['id']);
             $this->assertNotSame('', $section['label']);
@@ -33,6 +33,23 @@ class PlaceEditScreenTest extends TestCase {
         $this->assertStringContainsString('Mission &amp; &quot;objectifs&quot;', $html);
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringContainsString('rows="' . PlaceEditScreen::DESCRIPTION_ROWS . '"', $html);
+    }
+
+    public function test_le_champ_public_enregistre_dans_post_excerpt_et_echappe(): void {
+        $html = PlaceEditScreen::audience_field('Jeunes de 12 & "21" ans <script>x</script>');
+        $this->assertStringContainsString('name="excerpt"', $html, 'Le champ doit s\'appeler excerpt pour que WordPress l\'enregistre dans post_excerpt.');
+        $this->assertStringContainsString('Jeunes de 12 &amp; &quot;21&quot; ans', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+        $this->assertStringContainsString('rows="' . PlaceEditScreen::AUDIENCE_ROWS . '"', $html);
+    }
+
+    public function test_le_champ_public_affiche_l_extrait_enregistre_et_non_un_extrait_genere(): void {
+        $place = mapl_test_add_post(array('post_type' => Schema::POST_TYPE, 'post_content' => 'Une longue description.', 'post_excerpt' => ''));
+        ob_start();
+        PlaceEditScreen::render_audience($place);
+        $html = ob_get_clean();
+        $this->assertStringContainsString('name="excerpt"', $html);
+        $this->assertStringNotContainsString('Une longue description.', $html);
     }
 
     public function test_un_contenu_html_existant_est_ramene_en_texte_brut(): void {
