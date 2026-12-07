@@ -1565,3 +1565,15 @@ msgstr ""
 #: src/Plugin.php
 msgid "The requested place could not be found. It may be unpublished or no longer exists."
 msgstr ""
+
+#: src/Admin/PlaceEditScreen.php
+msgid "Audience"
+msgstr ""
+
+#: src/Admin/PlaceEditScreen.php
+msgid "Who the place is for, e.g. young people aged 12 to 21."
+msgstr ""
+
+#: src/Admin/PlaceEditScreen.php
+msgid "Shown in the map popup, on the Audience line. Hidden when it repeats the description."
+msgstr ""

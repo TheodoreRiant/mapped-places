@@ -1622,3 +1622,15 @@ msgstr "Copie automatique impossible : sélectionnez le texte et copiez-le manue
 #: src/Plugin.php
 msgid "The requested place could not be found. It may be unpublished or no longer exists."
 msgstr "Cet établissement est introuvable : il est peut-être dépublié ou supprimé."
+
+#: src/Admin/PlaceEditScreen.php
+msgid "Audience"
+msgstr "Public"
+
+#: src/Admin/PlaceEditScreen.php
+msgid "Who the place is for, e.g. young people aged 12 to 21."
+msgstr "À qui s’adresse le lieu, par exemple : jeunes de 12 à 21 ans."
+
+#: src/Admin/PlaceEditScreen.php
+msgid "Shown in the map popup, on the Audience line. Hidden when it repeats the description."
+msgstr "Affiché dans le popup de la carte, sur la ligne « Public ». Masqué s’il reprend la description."
